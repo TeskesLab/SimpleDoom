@@ -1,0 +1,58 @@
+--- a/d_main.c
++++ b/d_main.c
+@@ -177,7 +177,3 @@
+-    int				nowtime;
+-    int				tics;
+-    int				wipestart;
+     int				y;
+-    boolean			done;
+     boolean			wipe;
+     boolean			redrawsbar;
+@@ -198,10 +194,4 @@
+-    // save the current screen if about to wipe
+-    if (gamestate != wipegamestate)
+-		{
+-		wipe = true;
+-		wipe_StartScreen(0, 0, SCREENWIDTH, SCREENHEIGHT);
+-    }
+-    else
+-    	wipe = false;
++    // Keep transition-triggered status bar redraws without a melt buffer.
++    wipe = gamestate != wipegamestate;
+ 
+     if (gamestate == GS_LEVEL && gametic)
+@@ -299,33 +289,5 @@
+ 
+-
+-    // normal update
+-    if (!wipe)
+-    {
+-	I_FinishUpdate ();              // page flip or blit buffer
+-	return;
+-    }
+-    
+-    // wipe update
+-    wipe_EndScreen(0, 0, SCREENWIDTH, SCREENHEIGHT);
+-
+-    wipestart = I_GetTime () - 1;
+-
+-    do
+-    {
+-	do
+-	{
+-	    nowtime = I_GetTime ();
+-	    tics = nowtime - wipestart;
+-            I_Sleep(1);
+-	} while (tics <= 0);
+-        
+-	wipestart = nowtime;
+-	done = wipe_ScreenWipe(wipe_Melt
+-			       , 0, 0, SCREENWIDTH, SCREENHEIGHT, tics);
+-	I_UpdateNoBlit ();
+-	M_Drawer ();                            // menu is drawn even on top of wipes
+-	I_FinishUpdate ();                      // page flip or blit buffer
+-    } while (!done);
++    I_FinishUpdate ();
+ }
+ 
+ //
