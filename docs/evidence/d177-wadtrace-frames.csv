@@ -1,0 +1,4 @@
+sample,leveltic,frame_ms,wad_ms,reads,bytes,distinct,repeat_bytes,lump_purges,lump_purge_bytes,composites,composite_reads,composite_bytes,composite_purges,composite_purge_bytes,other_purges,other_purge_bytes,zone_reclaimable
+1,128,227,146,93,338535,41,209100,92,342968,6,19,13856,6,43152,0,0,111956
+2,1733,614,466,229,1081415,41,963204,228,1086780,75,106,354136,75,612104,0,0,115132
+3,1838,1206,977,368,2267776,29,2165508,368,2277220,163,186,803600,163,1357640,0,0,115132

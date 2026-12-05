@@ -1,0 +1,40 @@
+--- a/i_sound.c
++++ b/i_sound.c
+@@ -60,4 +60,4 @@
+ int snd_musicdevice = SNDDEVICE_SB;
+-int snd_sfxdevice = SNDDEVICE_SB;
++int snd_sfxdevice = SNDDEVICE_PCSPEAKER;
+ 
+ // DOS-specific options: These are unused but should be maintained
+@@ -72,9 +72,9 @@
+ // Compiled-in sound modules:
+ 
++extern sound_module_t d177_buzzer_module;
++extern music_module_t d177_music_module;
+ static sound_module_t *sound_modules[] = 
+ {
+-    #ifdef FEATURE_SOUND
+-    &DG_sound_module,
+-    #endif
++    &d177_buzzer_module,
+     NULL,
+ };
+@@ -130,9 +130,7 @@
+ 
+ static void InitMusicModule(void)
+ {
+-#ifdef FEATURE_SOUND
+-    music_module = &DG_music_module;
+-#endif /* FEATURE_SOUND */
++    music_module = &d177_music_module;
+ }
+ 
+ //
+@@ -225,6 +223,6 @@
+ void I_UpdateSound(void)
+ {
+-    if (sound_module != NULL)
++    if (sound_module != NULL && sound_module->Update != NULL)
+     {
+         sound_module->Update();
+     }

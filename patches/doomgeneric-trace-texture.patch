@@ -1,0 +1,13 @@
+--- a/r_data.c
++++ b/r_data.c
+@@ -33,0 +34,1 @@
++#include "wadtrace.h"
+@@ -240,5 +241,6 @@
+     texture = textures[texnum];
+ 
++    d177_wad_trace_composite(1);
+     block = Z_Malloc (texturecompositesize[texnum],
+ 		      PU_STATIC, 
+ 		      &texturecomposite[texnum]);	
+@@ -286,0 +289,1 @@
++    d177_wad_trace_composite(0);

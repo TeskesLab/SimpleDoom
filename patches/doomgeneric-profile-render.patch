@@ -1,0 +1,13 @@
+--- a/r_data.c
++++ b/r_data.c
+@@ -33,0 +34,1 @@
++#include "renderprofile.h"
+@@ -240,5 +241,6 @@
+     texture = textures[texnum];
+ 
++    const uint32_t profile_start = d177_render_profile_composite_begin();
+     block = Z_Malloc (texturecompositesize[texnum],
+ 		      PU_STATIC, 
+ 		      &texturecomposite[texnum]);	
+@@ -286,0 +289,1 @@
++    d177_render_profile_composite_end(profile_start);

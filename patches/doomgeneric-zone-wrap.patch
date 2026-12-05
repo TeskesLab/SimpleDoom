@@ -1,0 +1,54 @@
+--- a/z_zone.c
++++ b/z_zone.c
+@@ -22,0 +23,4 @@
++
++#ifdef SIMPLEDOOM_WAD_TRACE
++#include "wadtrace.h"
++#endif
+@@ -204,11 +204,11 @@
+     // account for size of block header
+     size += sizeof(memblock_t);
+     
+-    // if there is a free block behind the rover,
+-    //  back up over them
++    // Start at the beginning of the reclaimable run. The block before
++    // it is the scan sentinel, so it must not be eligible for eviction.
+     base = mainzone->rover;
+     
+-    if (base->prev->tag == PU_FREE)
++    while (base->prev->tag == PU_FREE || base->prev->tag >= PU_PURGELEVEL)
+         base = base->prev;
+ 	
+     rover = base;
+@@ -219,7 +219,20 @@
+         if (rover == start)
+         {
+             // scanned all the way around the list
+-            I_Error ("Z_Malloc: failed on allocation of %i bytes", size);
++            int largest = 0;
++            int run = 0;
++            for (memblock_t *b = mainzone->blocklist.next;
++                 b != &mainzone->blocklist; b = b->next)
++            {
++                if (b->tag == PU_FREE || b->tag >= PU_PURGELEVEL)
++                    run += b->size;
++                else
++                    run = 0;
++                if (run > largest)
++                    largest = run;
++            }
++            I_Error("Z_Malloc: %i bytes tag=%i free=%i largest=%i caller=%08lx",
++                    size, tag, Z_FreeMemory(), largest, (unsigned long)__builtin_return_address(0));
+         }
+ 	
+         if (rover->tag != PU_FREE)
+@@ -236,6 +253,9 @@
+ 
+                 // the rover can be the base block
+                 base = base->prev;
++#ifdef SIMPLEDOOM_WAD_TRACE
++                d177_wad_trace_purge(rover->user, rover->size);
++#endif
+                 Z_Free ((byte *)rover+sizeof(memblock_t));
+                 base = base->next;
+                 rover = base->next;

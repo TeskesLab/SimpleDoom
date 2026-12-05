@@ -1,0 +1,26 @@
+--- a/w_wad.c
++++ b/w_wad.c
+@@ -37,0 +38,3 @@
++#ifdef SIMPLEDOOM_WAD_TRACE
++#include "wadtrace.h"
++#endif
+@@ -185,1 +188,4 @@
+-        W_Read(wad_file, 0, &header, sizeof(header));
++        if (W_Read(wad_file, 0, &header, sizeof(header)) != sizeof(header))
++        {
++            I_Error("Couldn't read WAD header from %s", filename);
++        }
+@@ -204,1 +210,4 @@
+-        W_Read(wad_file, header.infotableofs, fileinfo, length);
++        if (W_Read(wad_file, header.infotableofs, fileinfo, length) != (size_t)length)
++        {
++            I_Error("Couldn't read WAD directory from %s", filename);
++        }
+@@ -362,4 +371,7 @@
+     }
+ 
++#ifdef SIMPLEDOOM_WAD_TRACE
++    d177_wad_trace_lump(lump);
++#endif
+     I_EndRead ();
+ }
